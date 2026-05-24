@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>叶楠 / Ye Nan — 体验设计作品集</title>
+<meta name="description" content="叶楠 Ye Nan，体验设计师作品集。聚焦 AI、B 端 SaaS、增长与数据产品。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- 自定义鼠标光点 -->
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+<!-- 顶部导航 -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav-mark" data-cursor="link">
+    <span class="mark-glyph">叶</span>
+    <span class="mark-text">叶楠 / Ye Nan</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#selected" data-cursor="link">精选</a>
+    <a href="#works" data-cursor="link">作品</a>
+    <a href="#about" data-cursor="link">关于</a>
+    <a href="#contact" data-cursor="link">联系</a>
+  </nav>
+  <div class="nav-meta">
+    <span class="status-dot"></span>
+    <span class="status-text">开放新机会</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-grid">
+    <div class="hero-meta">
+      <span class="kicker">体验设计 / Experience Design</span>
+      <span class="kicker">CN · 2026</span>
+    </div>
+
+    <h1 class="hero-title" aria-label="叶楠 体验设计作品集">
+      <span class="reveal-line"><span class="reveal-inner">为复杂业务</span></span>
+      <span class="reveal-line"><span class="reveal-inner">设计<em>简单</em>的</span></span>
+      <span class="reveal-line"><span class="reveal-inner">人机协作。</span></span>
+    </h1>
+
+    <div class="hero-foot">
+      <p class="hero-lede" data-placeholder>
+        我是叶楠，一名体验设计师。过去几年里，我把时间花在 AI、B 端 SaaS、SCRM 与增长这几条交错的赛道上——
+        从用户研究、信息架构、流程梳理，到具体的界面与视觉收口，<em>把模糊的业务变成可被使用的产品</em>。
+      </p>
+
+      <div class="hero-stats" aria-label="基础数据">
+        <div class="stat">
+          <span class="stat-num" data-count="8">0</span>
+          <span class="stat-label">YEARS<br/>设计经验</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="40">0</span>
+          <span class="stat-label">PROJECTS<br/>交付项目</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="12">0</span>
+          <span class="stat-label">DOMAINS<br/>业务领域</span>
+        </div>
+        <div class="stat stat-clock">
+          <span class="stat-num" id="clock">--:--</span>
+          <span class="stat-label">BEIJING<br/>本地时间</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint" data-cursor="link">
+    <span>SCROLL</span>
+    <span class="arrow">↓</span>
+  </div>
+</section>
+
+<!-- 精选案例（编号列表，hover 出预览） -->
+<section class="selected" id="selected">
+  <div class="section-head">
+    <span class="section-num">01 ／</span>
+    <h2 class="section-title">精选案例 <span class="section-en">Selected Works</span></h2>
+    <p class="section-sub">将光标移到任意一行，可看到对应案例预览。</p>
+  </div>
+
+  <ol class="works-list" id="works-list">
+    <!-- JS 渲染 -->
+  </ol>
+
+  <!-- 跟随光标的预览 -->
+  <div class="hover-preview" id="hover-preview" aria-hidden="true">
+    <div class="hover-preview-inner"></div>
+  </div>
+</section>
+
+<!-- 全部案例（可切换视图：领域 / 角色） -->
+<section class="works" id="works">
+  <div class="section-head">
+    <span class="section-num">02 ／</span>
+    <h2 class="section-title">案例归纳 <span class="section-en">All Cases</span></h2>
+
+    <div class="filters" role="tablist" aria-label="切换归纳方式">
+      <div class="filter-group">
+        <span class="filter-group-label">归纳方式</span>
+        <button class="chip active" data-mode="domain" data-cursor="link">按领域</button>
+        <button class="chip" data-mode="role" data-cursor="link">按角色</button>
+      </div>
+      <div class="filter-group" id="filter-chips">
+        <span class="filter-group-label">筛选</span>
+        <!-- 动态注入 -->
+      </div>
+    </div>
+  </div>
+
+  <div class="cards-grid" id="cards-grid">
+    <!-- JS 渲染 -->
+  </div>
+</section>
+
+<!-- 关于 -->
+<section class="about" id="about">
+  <div class="section-head">
+    <span class="section-num">03 ／</span>
+    <h2 class="section-title">关于 <span class="section-en">About</span></h2>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-bio">
+      <p data-placeholder>
+        我习惯从业务结构与角色冲突切入设计——先把一件复杂的事讲清楚，再用界面与流程把它变得可被理解。
+        擅长在 AI 与 SaaS 这种<em>规则未定型</em>的场景里，与产品和工程一起做选型与取舍，最后落到可交付的设计稿。
+      </p>
+      <p data-placeholder>
+        风格上偏理性、克制，喜欢用最少的视觉语汇承载最多的信息密度。
+        在做 B 端时关注效率与稳定，在做 C 端时关注节奏与情绪。
+      </p>
+    </div>
+
+    <div class="about-side">
+      <dl class="about-meta">
+        <dt>角色 ROLE</dt>
+        <dd>体验设计 · 交互 · 视觉收口</dd>
+
+        <dt>所长 SKILLS</dt>
+        <dd>业务建模、信息架构、AI 工作流、数据可视化、设计系统</dd>
+
+        <dt>工具 TOOLS</dt>
+        <dd>Figma · Principle · Rive · Cursor · Notion</dd>
+
+        <dt>合作过 CLIENTS</dt>
+        <dd data-placeholder>多家头部互联网与 SaaS 公司（详谈面议）</dd>
+
+        <dt>地点 BASED IN</dt>
+        <dd>中国</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 联系 -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <p class="contact-kicker">04 ／ 联系 Contact</p>
+    <h2 class="contact-title">
+      <span class="reveal-line"><span class="reveal-inner">有合作或机会？</span></span>
+      <span class="reveal-line"><span class="reveal-inner">写信给我。</span></span>
+    </h2>
+
+    <a class="contact-mail" href="mailto:343191540@qq.com" data-cursor="mail">
+      <span>343191540@qq.com</span>
+      <span class="contact-arrow">↗</span>
+    </a>
+
+    <div class="contact-meta">
+      <div>
+        <span class="contact-meta-label">PROFILES</span>
+        <div class="contact-links">
+          <a href="mailto:343191540@qq.com" data-cursor="link">Email</a>
+          <a href="#" data-cursor="link">微信（详谈面议）</a>
+          <a href="#" data-cursor="link">即时反馈</a>
+        </div>
+      </div>
+      <div>
+        <span class="contact-meta-label">RESPONSE</span>
+        <div class="contact-links">
+          <span>通常 24 小时内回复</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>© 2026 叶楠 Ye Nan. All rights reserved.</span>
+    <span class="footer-mono">Designed &amp; Built — Spring 2026</span>
+  </footer>
+</section>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
