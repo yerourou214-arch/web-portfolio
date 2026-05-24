@@ -36,6 +36,23 @@ npx serve .
 页面内的项目数据维护在 `data.js`，包含标题、副标题、角色、领域、标签、结果数据等。
 带 `data-placeholder` 的段落为占位文案，可按真实情况替换。
 
+## 部署 & 更新
+
+**线上地址：** https://portfolio-six-hazel-58.vercel.app  
+**GitHub 仓库：** https://github.com/yerourou214-arch/web-portfolio  
+**Vercel 控制台：** https://vercel.com/343191540-7589s-projects/portfolio
+
+更新流程（由 Claude Code 代为执行）：
+
+```bash
+cd /Users/yenan12/web-portfolio/portfolio
+git add .
+git commit -m "更新描述"
+git push
+```
+
+push 后 Vercel 自动部署，约 30 秒生效，线上地址不变。
+
 ## 联系
 
 - Email · <343191540@qq.com>
